@@ -54,11 +54,11 @@ function App() {
 
         <div className="flex flex-col min-h-screen bg-background text-foreground font-sans selection:bg-primary selection:text-white relative overflow-x-hidden">
 
-          {/* Global Smooth Ambient Glow */}
+          {/* Global Smooth Ambient Glow (Optimized for 60fps) */}
           <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-            <div className="absolute top-[-20%] left-[-10%] w-[60vw] h-[60vw] rounded-full bg-[#8A2BE2]/5 blur-[150px] transform-gpu will-change-transform" />
-            <div className="absolute top-[40%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-blue-600/5 blur-[150px] transform-gpu will-change-transform" />
-            <div className="absolute bottom-[-20%] left-[20%] w-[60vw] h-[60vw] rounded-full bg-[#9400D3]/5 blur-[150px] transform-gpu will-change-transform" />
+            <div className="absolute top-[-20%] left-[-10%] w-[60vw] h-[60vw] rounded-full bg-[radial-gradient(circle,rgba(138,43,226,0.06)_0%,transparent_70%)]" />
+            <div className="absolute top-[40%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.05)_0%,transparent_70%)]" />
+            <div className="absolute bottom-[-20%] left-[20%] w-[60vw] h-[60vw] rounded-full bg-[radial-gradient(circle,rgba(148,0,211,0.05)_0%,transparent_70%)]" />
           </div>
 
           <Navbar />

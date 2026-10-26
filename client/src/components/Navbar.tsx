@@ -17,7 +17,7 @@ export function Navbar() {
   return (
     <>
       {/* NAVBAR */}
-      <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-black/60 border-b border-purple-500/20 shadow-[0_0_25px_rgba(168,85,247,0.25)]">
+      <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-[#08080c]/90 border-b border-purple-500/20 shadow-[0_4px_25px_rgba(0,0,0,0.7)]">
         <div className="container mx-auto px-6 h-20 flex items-center justify-between">
 
           {/* LOGO */}
