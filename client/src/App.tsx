@@ -9,6 +9,7 @@ import { useEffect } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import FloatingContact from "@/components/FloatingContact";
+import { OutdatedPopup } from "@/components/OutdatedNotice";
 
 // Pages
 import Home from "@/pages/Home";
@@ -63,7 +64,10 @@ function App() {
 
           <Navbar />
 
-          <main className="flex-grow relative z-10">
+          <main
+            className="flex-grow relative z-10"
+            style={{ paddingTop: "var(--banner-height, 42px)" }}
+          >
             <Router />
           </main>
 
@@ -71,6 +75,9 @@ function App() {
 
           {/* Floating WhatsApp + Discord Buttons */}
           <FloatingContact />
+
+          {/* Global Recurring Outdated Portfolio Modal */}
+          <OutdatedPopup />
 
         </div>
 

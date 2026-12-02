@@ -1,6 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import { OutdatedBanner } from "@/components/OutdatedNotice";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -16,8 +17,12 @@ export function Navbar() {
 
   return (
     <>
-      {/* NAVBAR */}
-      <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-[#08080c]/90 border-b border-purple-500/20 shadow-[0_4px_25px_rgba(0,0,0,0.7)]">
+      {/* PERSISTENT HEADER (OUTDATED BANNER + NAVBAR) */}
+      <header className="fixed top-0 left-0 right-0 z-50 flex flex-col">
+        <OutdatedBanner />
+
+        {/* NAVBAR */}
+        <nav className="w-full backdrop-blur-md bg-[#08080c]/90 border-b border-purple-500/20 shadow-[0_4px_25px_rgba(0,0,0,0.7)]">
         <div className="container mx-auto px-6 h-20 flex items-center justify-between">
 
           {/* LOGO */}
@@ -67,10 +72,11 @@ export function Navbar() {
           </button>
         </div>
       </nav>
+      </header>
 
       {/* LEFT SLIDE MOBILE MENU */}
       <div
-        className={`fixed top-0 left-0 h-full w-72 bg-black z-50 transform transition-transform duration-300 shadow-[0_0_30px_rgba(168,85,247,0.4)] ${
+        className={`fixed top-0 left-0 h-full w-72 bg-black z-[70] transform transition-transform duration-300 shadow-[0_0_30px_rgba(168,85,247,0.4)] ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -109,7 +115,7 @@ export function Navbar() {
       {open && (
         <div
           onClick={() => setOpen(false)}
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40"
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[65]"
         />
       )}
     </>

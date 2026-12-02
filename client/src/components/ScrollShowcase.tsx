@@ -572,10 +572,11 @@ export default function ScrollShowcase() {
       aria-label="Serververse to Glistic Works Interactive Journey"
     >
       <div id="scroll-showcase" className="absolute -top-20 opacity-0 pointer-events-none" />
-      {/* Pinned Viewport Stage with safe clearance below the 80px fixed navbar */}
+      {/* Pinned Viewport Stage with safe clearance below the fixed banner + 80px navbar */}
       <div
         ref={stageRef}
-        className="h-screen w-full relative z-20 flex flex-col items-center justify-between pt-24 md:pt-28 pb-5 px-4 overflow-hidden select-none"
+        style={{ paddingTop: "calc(var(--banner-height, 42px) + 6rem)" }}
+        className="h-screen w-full relative z-20 flex flex-col items-center justify-between pb-5 px-4 overflow-hidden select-none"
       >
         {/* Ambient Dark Theme Lighting */}
         <div className="absolute inset-0 pointer-events-none z-0">

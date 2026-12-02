@@ -20,7 +20,9 @@ export default function Home() {
     const scrollToColabs = (smooth = true) => {
       const el = document.getElementById("colabs") || document.getElementById("scroll-showcase");
       if (el) {
-        const navHeight = 80;
+        const bannerHeight =
+          parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--banner-height")) || 0;
+        const navHeight = 80 + bannerHeight;
         const elementPosition = el.getBoundingClientRect().top + window.pageYOffset;
         const offsetPosition = Math.max(0, elementPosition - navHeight);
 
@@ -63,7 +65,7 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-background text-white font-sans">
       {/* Hero Section */}
-      <section className="relative min-h-screen flex flex-col items-center justify-center pt-20 px-4 overflow-hidden bg-black/40">
+      <section className="relative min-h-[calc(100vh-var(--banner-height,42px))] flex flex-col items-center justify-center pt-20 px-4 overflow-hidden bg-black/40">
         <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/20 to-black/80 z-0" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(138,43,226,0.12)_0%,transparent_70%)] rounded-full z-0 pointer-events-none" />
 
